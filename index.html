@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build Better Systems. Use AI Smarter.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:     #F7F5F0;
+  --ink:    #0D0B08;
+  --ink2:   #3D3A35;
+  --ink3:   #7A7570;
+  --a:      #B85C2A;
+  --a2:     #D4794A;
+  --rule:   #E0DDD7;
+  --card:   #FFFFFF;
+  --card2:  #F0EDE8;
+  --serif:  "Cormorant Garamond", Georgia, serif;
+  --sans:   "DM Sans", system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+.wrap { max-width: 860px; margin: 0 auto; padding: 0 28px; }
+hr.rule { border: none; height: 1px; background: var(--rule); margin: 0; }
+
+/* ANIMATIONS */
+@keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+.anim { opacity: 0; }
+.anim.show { animation: fadeUp .55s cubic-bezier(.22,1,.36,1) forwards; }
+.anim[data-d="1"] { animation-delay: .08s; }
+.anim[data-d="2"] { animation-delay: .16s; }
+.anim[data-d="3"] { animation-delay: .24s; }
+.anim[data-d="4"] { animation-delay: .32s; }
+
+/* NAV */
+nav {
+  position: sticky; top: 0; z-index: 200;
+  background: rgba(247,245,240,.94); backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rule); padding: 0 28px;
+}
+.nav-inner {
+  max-width: 1100px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between; height: 60px;
+}
+.nav-logo { font-family: var(--serif); font-size: 19px; font-weight: 700; color: var(--ink); text-decoration: none; letter-spacing: -.02em; }
+
+/* BUTTONS */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--sans); font-size: 13px; font-weight: 600; letter-spacing: .04em;
+  text-decoration: none; padding: 13px 28px; border-radius: 3px;
+  cursor: pointer; transition: all .2s; border: none;
+}
+.btn-primary { background: var(--a); color: #fff; }
+.btn-primary:hover { background: #9A4B22; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(184,92,42,.28); }
+.btn-ghost { background: transparent; color: var(--ink2); border: 1.5px solid var(--rule); }
+.btn-ghost:hover { border-color: var(--ink2); }
+
+/* HERO */
+.hero { padding: 96px 0 80px; text-align: center; position: relative; }
+.hero::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 1px; height: 52px; background: linear-gradient(to bottom, transparent, var(--rule)); }
+.eyebrow { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 20px; }
+.eyebrow::before, .eyebrow::after { content: ''; width: 36px; height: 1px; background: var(--rule); }
+.label { font-family: var(--sans); font-size: 10.5px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--ink3); }
+h1 { font-family: var(--serif); font-size: clamp(36px,6vw,64px); font-weight: 600; line-height: 1.1; letter-spacing: -.02em; color: var(--ink); max-width: 700px; margin: 0 auto 22px; }
+h1 em { font-style: italic; color: var(--a); }
+.hero-sub { font-size: 17px; color: var(--ink2); max-width: 490px; margin: 0 auto 40px; line-height: 1.7; font-weight: 300; }
+.hero-acts { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+/* SECTIONS */
+section { padding: 84px 0; }
+.sec-h { margin-bottom: 50px; text-align: center; }
+.sec-h h2 { font-family: var(--serif); font-size: clamp(26px,4vw,42px); font-weight: 600; letter-spacing: -.02em; line-height: 1.2; margin-top: 12px; color: var(--ink); }
+.sec-h p { color: var(--ink2); font-size: 15.5px; max-width: 490px; margin: 13px auto 0; font-weight: 300; }
+
+/* WHAT GRID */
+.wgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; margin-top: 44px; }
+.wcell { background: var(--card); padding: 32px 28px; }
+.wcell:first-child { grid-column: 1/-1; background: var(--ink); }
+.wcell:first-child p { color: rgba(255,255,255,.84); font-size: 16.5px; font-weight: 300; line-height: 1.75; max-width: 590px; }
+.wcell:first-child strong { color: #fff; font-weight: 500; }
+.wnum { font-family: var(--serif); font-size: 13px; color: var(--a2); font-style: italic; margin-bottom: 8px; display: block; }
+.wcell h3 { font-family: var(--serif); font-size: 19px; font-weight: 600; color: var(--ink); margin-bottom: 6px; letter-spacing: -.01em; }
+.wcell p { color: var(--ink3); font-size: 13.5px; line-height: 1.6; }
+.goal-bar { margin-top: 32px; padding: 24px 32px; background: var(--card2); border-left: 3px solid var(--a); border-radius: 0 4px 4px 0; }
+.goal-bar p { font-family: var(--serif); font-size: 21px; font-style: italic; color: var(--ink); line-height: 1.5; }
+
+/* PROBLEM */
+.prob-sec { background: var(--ink); }
+.prob-sec .sec-h h2 { color: #fff; }
+.prob-sec .sec-h p { color: rgba(255,255,255,.5); }
+.cgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px,1fr)); gap: 1px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.07); border-radius: 4px; overflow: hidden; margin-top: 44px; }
+.ccell { background: rgba(255,255,255,.03); padding: 24px 20px; }
+.cicon { font-size: 20px; margin-bottom: 10px; display: block; color: var(--a2); }
+.ccell strong { color: #fff; display: block; font-size: 14px; margin-bottom: 4px; font-weight: 500; }
+.ccell p { color: rgba(255,255,255,.62); font-size: 13px; font-weight: 300; line-height: 1.6; }
+.prob-punch { margin-top: 48px; text-align: center; padding: 30px 34px; border: 1px solid rgba(255,255,255,.08); border-radius: 4px; }
+.prob-punch p { font-family: var(--serif); font-size: clamp(16px,3vw,24px); color: rgba(255,255,255,.88); font-style: italic; line-height: 1.55; }
+.prob-punch span { color: var(--a2); }
+
+/* TRANSFORM */
+.tgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin-top: 44px; }
+.titem { display: flex; align-items: flex-start; gap: 13px; padding: 20px; background: var(--card); border: 1px solid var(--rule); border-radius: 4px; transition: border-color .2s, box-shadow .2s; }
+.titem:hover { border-color: var(--a); box-shadow: 0 4px 16px rgba(184,92,42,.09); }
+.tck { flex-shrink: 0; width: 19px; height: 19px; background: var(--a); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-top: 2px; }
+.tck svg { width: 9px; height: 9px; }
+.titem p { font-size: 13.5px; color: var(--ink2); line-height: 1.6; }
+.tfoot { margin-top: 32px; text-align: center; padding: 24px; background: var(--card2); border-radius: 4px; }
+.tfoot p { color: var(--ink3); font-size: 13.5px; line-height: 1.7; }
+.tfoot strong { color: var(--ink); }
+
+/* GUIDES PREVIEW */
+.guides-sec { background: var(--card2); }
+.guides-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 44px; }
+.guide-card { background: var(--card); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; transition: box-shadow .22s, transform .22s; }
+.guide-card:hover { box-shadow: 0 8px 28px rgba(0,0,0,.09); transform: translateY(-2px); }
+.guide-head { padding: 24px 24px 16px; border-bottom: 1px solid var(--rule); }
+.guide-num { font-family: var(--serif); font-size: 13px; color: var(--a2); font-style: italic; margin-bottom: 4px; display: block; }
+.guide-name { font-family: var(--serif); font-size: 18px; font-weight: 600; color: var(--ink); line-height: 1.25; letter-spacing: -.01em; margin-bottom: 6px; }
+.guide-cat { font-size: 9.5px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--a); }
+.guide-body { padding: 16px 24px 20px; }
+.guide-sub { font-size: 13px; color: var(--ink3); line-height: 1.6; font-weight: 300; margin-bottom: 14px; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill { font-size: 11px; font-weight: 500; padding: 4px 11px; background: var(--card2); border: 1px solid var(--rule); border-radius: 20px; color: var(--ink2); }
+
+/* BUNDLE PREVIEW */
+.bundle-preview { margin-top: 26px; padding: 22px 26px; background: var(--ink); border-radius: 4px; display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+.bp-left h3 { font-family: var(--serif); font-size: 19px; font-weight: 600; color: #fff; margin-bottom: 4px; }
+.bp-left p { font-size: 12.5px; color: rgba(255,255,255,.48); font-weight: 300; }
+.bp-right { text-align: right; flex-shrink: 0; }
+.bp-orig { font-size: 11.5px; color: rgba(255,255,255,.28); text-decoration: line-through; }
+.bp-price { font-family: var(--serif); font-size: 26px; font-weight: 700; color: #fff; }
+.bp-badge { display: inline-block; background: var(--a); color: #fff; font-size: 8.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 3px 9px; border-radius: 2px; margin-top: 3px; }
+
+/* PRICING PREVIEW */
+.pricing-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; margin-top: 44px; }
+.ptier { background: var(--card); padding: 20px 12px; text-align: center; }
+.ptier-disc { font-family: var(--serif); font-size: 22px; font-weight: 700; color: var(--a); letter-spacing: -.01em; }
+.ptier-nm { font-size: 10px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--ink3); margin-top: 4px; }
+.ptier-best { display: inline-block; background: var(--a); color: #fff; font-size: 7.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 2px 8px; border-radius: 2px; margin-bottom: 6px; }
+
+/* WHY */
+.wygrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; margin-top: 44px; }
+.wycell { background: var(--card); padding: 32px; }
+.wycell h4 { font-family: var(--serif); font-size: 18px; font-weight: 600; color: var(--ink); margin-bottom: 8px; letter-spacing: -.01em; }
+.wycell p { font-size: 13.5px; color: var(--ink2); line-height: 1.7; font-weight: 300; }
+
+/* TRUST */
+.trust-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 32px; justify-content: center; }
+.tpill { display: flex; align-items: center; gap: 7px; padding: 8px 15px; background: var(--card); border: 1px solid var(--rule); border-radius: 3px; font-size: 12px; color: var(--ink2); }
+.tpill span { color: var(--a); }
+
+/* FAQ */
+.faq-list { margin-top: 44px; }
+.faq-item { border-bottom: 1px solid var(--rule); padding: 24px 0; }
+.faq-item:first-child { border-top: 1px solid var(--rule); }
+.faq-q { font-family: var(--serif); font-size: 18px; font-weight: 600; color: var(--ink); margin-bottom: 8px; letter-spacing: -.01em; }
+.faq-a { font-size: 13.5px; color: var(--ink3); line-height: 1.7; font-weight: 300; max-width: 600px; }
+
+/* CTA */
+.cta-sec { background: var(--ink); text-align: center; }
+.cta-sec h2 { font-family: var(--serif); font-size: clamp(26px,5vw,48px); font-weight: 600; color: #fff; letter-spacing: -.02em; line-height: 1.15; margin-bottom: 16px; }
+.cta-sec h2 em { font-style: italic; color: var(--a2); }
+.cta-sec > div > p { font-size: 15px; color: rgba(255,255,255,.48); max-width: 440px; margin: 0 auto 38px; font-weight: 300; line-height: 1.7; }
+.cta-acts { display: flex; flex-direction: column; align-items: center; gap: 11px; }
+.cta-small { font-size: 11px; color: rgba(255,255,255,.26); }
+
+/* FOOTER */
+footer { border-top: 1px solid var(--rule); padding: 26px 0; text-align: center; }
+footer p { font-size: 11.5px; color: var(--ink3); }
+footer a { color: var(--a); text-decoration: none; }
+footer a:hover { text-decoration: underline; }
+
+/* RESPONSIVE */
+@media(max-width: 640px) {
+  .wgrid, .tgrid, .wygrid, .guides-grid { grid-template-columns: 1fr; }
+  .wcell:first-child { grid-column: 1; }
+  .pricing-grid { grid-template-columns: 1fr 1fr; }
+  .hero-acts, .cta-acts { flex-direction: column; align-items: center; }
+  .bundle-preview { flex-direction: column; gap: 12px; }
+}
+</style>
+</head>
+<body>
+
+<script>
+window.addEventListener("DOMContentLoaded", function () {
+  var obs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) { e.target.classList.add("show"); obs.unobserve(e.target); }
+    });
+  }, { threshold: 0.08, rootMargin: "0px 0px -40px 0px" });
+  document.querySelectorAll(".anim").forEach(function(el) { obs.observe(el); });
+});
+</script>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">Structured.</a>
+    <a href="store.html" class="btn btn-primary" style="font-size:12px;padding:9px 20px;">Browse the Collection &rarr;</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow anim"><span class="label">Practical Guides</span></div>
+    <h1 class="anim" data-d="1">Build Better Systems.<br>Use AI <em>Smarter.</em><br>Work with Less Chaos.</h1>
+    <p class="hero-sub anim" data-d="2">Practical guides that help you organise your business, improve your workflow, write better prompts, and set up AI tools the right way.</p>
+    <div class="hero-acts anim" data-d="3">
+      <a href="store.html" class="btn btn-primary">Get Instant Access &rarr;</a>
+      <a href="#what" class="btn btn-ghost">See What&rsquo;s Inside</a>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- WHAT THIS IS -->
+<section id="what">
+  <div class="wrap">
+    <div class="sec-h anim">
+      <span class="label">What This Is</span>
+      <h2>Four guides. One complete system.</h2>
+    </div>
+    <div class="wgrid anim" data-d="1">
+      <div class="wcell">
+        <p>This is a collection of practical PDF guides designed to help you bring <strong>structure to your work</strong> and <strong>clarity to how you think and execute.</strong> Not theory. Not motivation. Frameworks you can use today.</p>
+      </div>
+      <div class="wcell"><span class="wnum">01</span><h3>Business Systems Guide</h3><p>Structure your business so it becomes easier to manage, clearer to run, and less chaotic in execution.</p></div>
+      <div class="wcell"><span class="wnum">02</span><h3>Automation Guide</h3><p>Remove repetitive work and design simple systems that save time and effort at scale.</p></div>
+      <div class="wcell"><span class="wnum">03</span><h3>Prompt Engineering Guide</h3><p>Write clear, structured prompts that produce consistent, useful AI outputs every time.</p></div>
+      <div class="wcell"><span class="wnum">04</span><h3>Local AI Setup Guide</h3><p>Install, configure, and run AI tools directly on your personal computer &mdash; step by step.</p></div>
+    </div>
+    <div class="goal-bar anim" data-d="2">
+      <p>Together, they give you a simple goal: work cleaner, think better, and build faster.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- PROBLEM -->
+<section class="prob-sec">
+  <div class="wrap">
+    <div class="sec-h anim">
+      <span class="label" style="color:rgba(255,255,255,.28)">The Problem</span>
+      <h2>Most people do not have a system.</h2>
+      <p>They jump between tasks, forget priorities, repeat mistakes, and rely on tools without understanding how to structure their work.</p>
+    </div>
+    <div class="cgrid anim" data-d="1">
+      <div class="ccell"><span class="cicon">&#8635;</span><strong>Messy workflows</strong><p>No clear sequence. Everything feels urgent. Nothing moves cleanly.</p></div>
+      <div class="ccell"><span class="cicon">&#9719;</span><strong>Wasted time</strong><p>Hours spent on things that should take minutes. No leverage, no systems.</p></div>
+      <div class="ccell"><span class="cicon">&#8800;</span><strong>Inconsistent results</strong><p>Some days work. Most don&rsquo;t. The process is the variable, not the effort.</p></div>
+      <div class="ccell"><span class="cicon">?</span><strong>Constant confusion</strong><p>No clear priority. Tools without structure. Decisions without frameworks.</p></div>
+      <div class="ccell"><span class="cicon">&#10511;</span><strong>Poor execution</strong><p>Ideas exist. Plans exist. The gap between them never closes.</p></div>
+    </div>
+    <div class="prob-punch anim" data-d="2">
+      <p>If your process is broken, better tools will not fix it.<br><span>They will only expose the chaos faster.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- TRANSFORMATION -->
+<section>
+  <div class="wrap">
+    <div class="sec-h anim">
+      <span class="label">After Using These Guides</span>
+      <h2>What changes when you have structure.</h2>
+      <p>This is not about hype or shortcuts. It is about working in a way that actually holds up.</p>
+    </div>
+    <div class="tgrid anim" data-d="1">
+      <div class="titem"><div class="tck"><svg viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5l2 2 4-4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p>Organise your business with clear, repeatable structure</p></div>
+      <div class="titem"><div class="tck"><svg viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5l2 2 4-4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p>Remove unnecessary steps that slow your workflow down</p></div>
+      <div class="titem"><div class="tck"><svg viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5l2 2 4-4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p>Build systems that are easier to manage and scale</p></div>
+      <div class="titem"><div class="tck"><svg viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5l2 2 4-4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p>Write prompts that produce reliable, useful AI results</p></div>
+      <div class="titem"><div class="tck"><svg viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5l2 2 4-4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p>Use AI with intention instead of randomness</p></div>
+      <div class="titem"><div class="tck"><svg viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5l2 2 4-4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p>Set up and run AI tools on your own machine</p></div>
+      <div class="titem"><div class="tck"><svg viewBox="0 0 9 9" fill="none"><path d="M1.5 4.5l2 2 4-4" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><p>Turn scattered work into structured, repeatable execution</p></div>
+    </div>
+    <div class="tfoot anim" data-d="2">
+      <p><strong>This is not about hype or shortcuts.</strong><br>It is about working in a way that actually holds up over time &mdash; under pressure, at scale, alone or with a team.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- GUIDES PREVIEW -->
+<section class="guides-sec">
+  <div class="wrap">
+    <div class="sec-h anim">
+      <span class="label">What You Get</span>
+      <h2>Five guides. Each one complete.</h2>
+      <p>Buy individually or take the full bundle. Every guide is standalone and immediately usable.</p>
+    </div>
+    <div class="guides-grid anim" data-d="1">
+      <div class="guide-card">
+        <div class="guide-head">
+          <span class="guide-num">01</span>
+          <div class="guide-name">The Business Automation Blueprint</div>
+          <div class="guide-cat">Business Systems</div>
+        </div>
+        <div class="guide-body">
+          <p class="guide-sub">Eliminate friction, systemise operations, and scale any business without working more hours.</p>
+          <div class="pills">
+            <span class="pill">Business organisation</span><span class="pill">Workflow design</span><span class="pill">Execution systems</span><span class="pill">SOPs & delegation</span>
+          </div>
+        </div>
+      </div>
+      <div class="guide-card">
+        <div class="guide-head">
+          <span class="guide-num">02</span>
+          <div class="guide-name">Autoflow Academy</div>
+          <div class="guide-cat">AI Automation Course</div>
+        </div>
+        <div class="guide-body">
+          <p class="guide-sub">The complete AI automation course — Build, Sell, and Scale your automation practice.</p>
+          <div class="pills">
+            <span class="pill">n8n & Zapier builds</span><span class="pill">Client acquisition</span><span class="pill">Recurring revenue</span><span class="pill">Automation templates</span>
+          </div>
+        </div>
+      </div>
+      <div class="guide-card">
+        <div class="guide-head">
+          <span class="guide-num">03</span>
+          <div class="guide-name">OpenClaw Agent + Jarvis</div>
+          <div class="guide-cat">Technical Setup Guide</div>
+        </div>
+        <div class="guide-body">
+          <p class="guide-sub">Complete setup and hosting guide for two powerful AI systems on your personal computer.</p>
+          <div class="pills">
+            <span class="pill">Local installation</span><span class="pill">Free hosting</span><span class="pill">Voice interface</span><span class="pill">All OS supported</span>
+          </div>
+        </div>
+      </div>
+      <div class="guide-card">
+        <div class="guide-head">
+          <span class="guide-num">04</span>
+          <div class="guide-name">Build the Ultimate AI Agent</div>
+          <div class="guide-cat">Technical Blueprint</div>
+        </div>
+        <div class="guide-body">
+          <p class="guide-sub">The definitive technical guide to building production-grade autonomous AI agents.</p>
+          <div class="pills">
+            <span class="pill">Memory architecture</span><span class="pill">Tool use</span><span class="pill">Continuous learning</span><span class="pill">Full Python code</span>
+          </div>
+        </div>
+      </div>
+      <div class="guide-card">
+        <div class="guide-head">
+          <span class="guide-num">05</span>
+          <div class="guide-name">Prompt Engineering Mastery</div>
+          <div class="guide-cat">AI Mastery Course</div>
+        </div>
+        <div class="guide-body">
+          <p class="guide-sub">The complete mastery course — bend AI to your will with structured prompt engineering.</p>
+          <div class="pills">
+            <span class="pill">CRISP framework</span><span class="pill">Chain-of-thought</span><span class="pill">30 templates</span><span class="pill">Prompt debugging</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bundle preview -->
+    <div class="bundle-preview anim" data-d="2">
+      <div class="bp-left">
+        <h3>Get the Full System &mdash; All 5 Modules</h3>
+        <p>40% off the complete collection &mdash; the entire toolkit from systems to AI agents.</p>
+      </div>
+      <div class="bp-right">
+        <div class="bp-orig">$145.00</div>
+        <div class="bp-price">$87.00</div>
+        <div class="bp-badge">Best Value &middot; 40% Off</div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:32px;" class="anim" data-d="3">
+      <a href="store.html" class="btn btn-primary" style="font-size:14px;padding:14px 36px;">Browse &amp; Buy the Guides &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- PRICING -->
+<section>
+  <div class="wrap">
+    <div class="sec-h anim">
+      <span class="label">Bundle Pricing</span>
+      <h2>The more you get, the more you save.</h2>
+      <p>Each guide works on its own. Together, they give you the complete system at a better price.</p>
+    </div>
+    <div class="pricing-grid anim" data-d="1">
+      <div class="ptier"><div class="ptier-disc">Full Price</div><div class="ptier-nm">Single Module</div></div>
+      <div class="ptier"><div class="ptier-disc">20% Off</div><div class="ptier-nm">Any 2 Modules</div></div>
+      <div class="ptier"><div class="ptier-disc">30% Off</div><div class="ptier-nm">Any 3 Modules</div></div>
+      <div class="ptier"><div class="ptier-best">Best Value</div><div class="ptier-disc">40% Off</div><div class="ptier-nm">Full System (4+)</div></div>
+    </div>
+    <div style="text-align:center;margin-top:28px;" class="anim" data-d="2">
+      <a href="store.html" class="btn btn-primary">See All Modules &amp; Prices &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- WHY -->
+<section>
+  <div class="wrap">
+    <div class="sec-h anim">
+      <span class="label">Why This Exists</span>
+      <h2>Built for people who want direction, not noise.</h2>
+    </div>
+    <div class="wygrid anim" data-d="1">
+      <div class="wycell"><h4>Stop working in confusion</h4><p>Most business and productivity content is long on motivation and short on application. These guides skip the motivation and start with the method.</p></div>
+      <div class="wycell"><h4>Build clearer systems</h4><p>Structure is not about complexity. It is about removing decisions that do not need to be made every day. These guides give you repeatable frameworks.</p></div>
+      <div class="wycell"><h4>Use tools with intention</h4><p>AI is only as useful as the system around it. These guides make sure you are not just using tools &mdash; you are using them inside a structure that holds.</p></div>
+      <div class="wycell"><h4>Reduce wasted effort</h4><p>Every guide is direct, practical, and focused on real-world use. No filler. No exaggerated promises. Just clear systems that help you work better.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section style="background:var(--card2);padding:68px 0;">
+  <div class="wrap">
+    <div class="sec-h anim">
+      <span class="label">What This Is Not</span>
+      <h2>No theory. No filler. No exaggeration.</h2>
+    </div>
+    <div class="trust-pills anim" data-d="1">
+      <div class="tpill"><span>&#10003;</span> Practical, direct content</div>
+      <div class="tpill"><span>&#10003;</span> Real-world focused</div>
+      <div class="tpill"><span>&#10003;</span> No unnecessary complexity</div>
+      <div class="tpill"><span>&#10003;</span> No filler or padding</div>
+      <div class="tpill"><span>&#10003;</span> No exaggerated promises</div>
+      <div class="tpill"><span>&#10003;</span> No experience required</div>
+      <div class="tpill"><span>&#10003;</span> Instant digital access</div>
+      <div class="tpill"><span>&#10003;</span> Works standalone or as a system</div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- FAQ -->
+<section>
+  <div class="wrap">
+    <div class="sec-h anim"><span class="label">FAQ</span><h2>Common questions.</h2></div>
+    <div class="faq-list anim" data-d="1">
+      <div class="faq-item"><div class="faq-q">Do I need technical experience?</div><div class="faq-a">No. The guides are written to be practical and easy to follow. The Local AI Setup Guide includes every command and step &mdash; nothing is assumed.</div></div>
+      <div class="faq-item"><div class="faq-q">Is this only for AI users?</div><div class="faq-a">No. The Business Systems Guide works completely on its own, with no AI required. AI is an added layer, not a requirement.</div></div>
+      <div class="faq-item"><div class="faq-q">Can I buy just one guide?</div><div class="faq-a">Yes. Each guide is sold separately. Start with the one most relevant to your current problem and add others if you want the full system.</div></div>
+      <div class="faq-item"><div class="faq-q">Is there a discount for multiple purchases?</div><div class="faq-a">Yes. Bundle pricing reduces the total when you buy more than one. 2 modules = 20% off. 3 modules = 30% off. All 4+ = 40% off. Calculated automatically in the store.</div></div>
+      <div class="faq-item"><div class="faq-q">What format are the guides?</div><div class="faq-a">PDF format. Works on any device &mdash; desktop, tablet, or phone. Download once, access anywhere, no subscription required.</div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- FINAL CTA -->
+<section class="cta-sec">
+  <div class="wrap">
+    <div class="anim">
+      <span class="label" style="color:rgba(255,255,255,.28);display:block;text-align:center;margin-bottom:16px;">Start Today</span>
+      <h2>Start Building Better<br><em>Systems</em> Today.</h2>
+      <p>If your work feels disorganised or inefficient, this is where you fix that. Choose a guide or get the full bundle.</p>
+      <div class="cta-acts">
+        <a href="store.html" class="btn btn-primary" style="font-size:14px;padding:15px 38px;">Buy Now &rarr;</a>
+        <span class="cta-small">Instant digital access after purchase</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>&copy; 2025 Structured. &middot; Digital products &middot; <a href="store.html">Browse the Collection</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
